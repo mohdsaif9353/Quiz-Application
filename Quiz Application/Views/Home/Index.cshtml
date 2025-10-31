@@ -1,0 +1,105 @@
+﻿@{
+    ViewData["Title"] = "Welcome to Quiz App";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="hero-section text-center">
+    <div class="container">
+        <h1 class="display-4 text-primary mb-4"><i class="fas fa-bullseye"></i> Quiz Challenge</h1>
+        <p class="lead mb-4">Test your knowledge with our comprehensive quiz featuring questions from General Knowledge, Islamic Studies, and Simple Reasoning!</p>
+
+        <div class="row justify-content-center mb-5">
+            <div class="col-md-4 mb-3">
+                <div class="card category-card">
+                    <div class="card-body">
+                        <h5 class="card-title"><i class="fas fa-book"></i> General Knowledge</h5>
+                        <p class="card-text">5 questions to test your general awareness</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card category-card">
+                    <div class="card-body">
+                        <h5 class="card-title"><i class="fas fa-mosque"></i> Islamic Studies</h5>
+                        <p class="card-text">3 questions about Islamic knowledge</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card category-card">
+                    <div class="card-body">
+                        <h5 class="card-title"><i class="fas fa-lightbulb"></i> Simple Reasoning</h5>
+                        <p class="card-text">2 logical reasoning questions</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="quiz-info mb-4">
+            <div class="alert alert-info">
+                <h4><i class="fas fa-info-circle"></i> Quiz Information</h4>
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-check text-success"></i> Total Questions: <strong>10</strong></li>
+                    <li><i class="fas fa-check text-success"></i> Multiple Choice (4 options each)</li>
+                    <li><i class="fas fa-check text-success"></i> Instant results with detailed feedback</li>
+                    <li><i class="fas fa-check text-success"></i> Performance rating based on your score</li>
+                </ul>
+            </div>
+        </div>
+
+        <a asp-controller="Home" asp-action="Quiz" class="btn btn-primary btn-lg start-btn">
+            <i class="fas fa-play-circle"></i> Start Quiz
+        </a>
+    </div>
+</div>
+
+<style>
+    .hero-section {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 80px 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+    }
+
+    .category-card {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: white;
+        transition: transform 0.3s ease;
+        height: 100%;
+    }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+    .start-btn {
+        background: linear-gradient(45deg, #FF6B6B, #FFE66D);
+        border: none;
+        padding: 15px 40px;
+        font-size: 1.2em;
+        font-weight: bold;
+        border-radius: 50px;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        color: #333;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+        .start-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            color: #333;
+        }
+
+    .alert-info {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: white;
+    }
+</style>

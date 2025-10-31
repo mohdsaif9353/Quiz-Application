@@ -1,0 +1,129 @@
+﻿@model Quiz_Application.Models.QuizViewModel
+
+
+@{
+    ViewData["Title"] = "Quiz Questions";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="quiz-container">
+    <div class="container">
+        <div class="quiz-header text-center mb-5">
+            <h1 class="text-primary"><i class="fas fa-brain"></i> Quiz Questions</h1>
+            <p class="lead">Answer all questions below. Good luck! <i class="fas fa-clover"></i></p>
+        </div>
+
+        <form method="post" asp-controller="Home" asp-action="SubmitQuiz">
+            <div class="questions-container">
+                @for (int i = 0; i < Model.Questions.Count; i++)
+                {
+                    var question = Model.Questions[i];
+                    <div class="question-card card mb-4">
+                        <div class="card-header category-header">
+                            <span class="badge 
+                                @(question.Category == "General Knowledge" ? "bg-primary" :
+                                  question.Category == "Islamic Studies" ? "bg-success" : "bg-warning")">
+                                @question.Category
+                            </span>
+                            <strong>Question @(i + 1) of @Model.Questions.Count</strong>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">@question.QuestionText</h5>
+                            <div class="options-container">
+                                @foreach (var option in question.Options)
+                                {
+                                    <div class="form-check option-item">
+                                        <input class="form-check-input" type="radio" 
+                                               name="answer_@question.Id" 
+                                               id="option_@(question.Id)_@(option.Id)" 
+                                               value="@option.Id" required>
+                                        <label class="form-check-label" for="option_@(question.Id)_@(option.Id)">
+                                            @option.Text
+                                        </label>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <div class="text-center mt-4">
+                <button type="submit" class="btn btn-success btn-lg submit-btn">
+                    <i class="fas fa-paper-plane"></i> Submit Quiz
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+    .quiz-container {
+        padding: 40px 0;
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        min-height: 100vh;
+    }
+
+    .question-card {
+        border: none;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        transition: transform 0.3s ease;
+    }
+
+    .question-card:hover {
+        transform: translateY(-2px);
+    }
+
+    .category-header {
+        background: linear-gradient(45deg, #667eea, #764ba2);
+        color: white;
+        border-radius: 15px 15px 0 0 !important;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .options-container {
+        margin-top: 20px;
+    }
+
+    .option-item {
+        padding: 12px 15px;
+        margin: 8px 0;
+        border: 2px solid #e9ecef;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+    }
+
+    .option-item:hover {
+        border-color: #667eea;
+        background-color: #f8f9fa;
+    }
+
+    .form-check-input:checked + .form-check-label {
+        font-weight: bold;
+        color: #495057;
+    }
+
+    .submit-btn {
+        background: linear-gradient(45deg, #28a745, #20c997);
+        border: none;
+        padding: 15px 50px;
+        font-size: 1.2em;
+        font-weight: bold;
+        border-radius: 50px;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .submit-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    }
+
+    .form-check-input {
+        transform: scale(1.2);
+        margin-right: 10px;
+    }
+</style>

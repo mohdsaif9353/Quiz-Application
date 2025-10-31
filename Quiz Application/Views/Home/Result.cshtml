@@ -1,0 +1,130 @@
+﻿@model Quiz_Application.Models.QuizResult
+
+@{
+    ViewData["Title"] = "Quiz Results";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="result-container">
+    <div class="container">
+        <div class="result-header text-center mb-5">
+            <h1 class="display-4"><i class="fas fa-chart-bar"></i> Quiz Results</h1>
+            <p class="lead">Here's how you performed in the quiz</p>
+        </div>
+
+        <div class="score-card text-center mb-5">
+            <div class="card result-card">
+                <div class="card-body">
+                    <h2 class="score-display">@Model.Score / @Model.TotalQuestions</h2>
+                    <div class="progress mb-3">
+                        <div class="progress-bar 
+                            @(Model.Score >= 8 ? "bg-success" : 
+                              Model.Score >= 6 ? "bg-warning" : "bg-danger")" 
+                             style="width: @((Model.Score * 100) / Model.TotalQuestions)%">
+                        </div>
+                    </div>
+                    <h3 class="result-message @(Model.Score >= 8 ? "text-success" : 
+                                              Model.Score >= 6 ? "text-warning" : "text-danger")">
+                        @Model.Message
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="detailed-results">
+            <h3 class="text-center mb-4"><i class="fas fa-list-alt"></i> Detailed Results</h3>
+            @foreach (var item in Model.QuestionResults)
+            {
+                <div class="question-result card mb-3">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h5 class="card-title">@item.Question.QuestionText</h5>
+                            <span class="badge @(item.IsCorrect ? "bg-success" : "bg-danger")">
+                                @if (item.IsCorrect)
+                                {
+                                    <i class="fas fa-check"></i> @:Correct
+                                }
+                                else
+                                {
+                                    <i class="fas fa-times"></i> @:Incorrect
+                                }
+                            </span>
+                        </div>
+                        <p class="mb-1"><strong>Category:</strong> @item.Question.Category</p>
+                        <p class="mb-1"><strong>Your Answer:</strong> 
+                            @item.Question.Options.First(o => o.Id == item.UserAnswer).Text</p>
+                        @if (!item.IsCorrect)
+                        {
+                            <p class="mb-0 text-success"><strong>Correct Answer:</strong> 
+                                @item.Question.Options.First(o => o.Id == item.Question.CorrectOptionId).Text</p>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="text-center mt-5">
+            <a asp-controller="Home" asp-action="Quiz" class="btn btn-primary me-3">
+                <i class="fas fa-redo"></i> Take Quiz Again
+            </a>
+            <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">
+                <i class="fas fa-home"></i> Back to Home
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .result-container {
+        padding: 40px 0;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        color: white;
+    }
+
+    .result-card {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 20px;
+        color: white;
+    }
+
+    .score-display {
+        font-size: 4em;
+        font-weight: bold;
+        margin: 20px 0;
+        background: linear-gradient(45deg, #FF6B6B, #FFE66D);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .progress {
+        height: 20px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.2);
+    }
+
+    .progress-bar {
+        border-radius: 10px;
+    }
+
+    .question-result {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 15px;
+        color: white;
+    }
+
+    .btn {
+        padding: 10px 30px;
+        border-radius: 25px;
+        font-weight: bold;
+        transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+        transform: translateY(-2px);
+    }
+</style>
